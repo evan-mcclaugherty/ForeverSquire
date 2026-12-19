@@ -1,0 +1,20 @@
+# Rules in RULES.md not built yet, each with its build step and why (OTHER-14's coverage check).
+# A rule built since must come off this list: the check fails on a listed rule that the code cites.
+# Format: ID  step  reason
+MONEY-25  -  no "Buy anyway" button: nothing to build (no such button exists)
+MONEY-27  -  Favor and gold buy different things: nothing to build (no rule between them)
+SKILL-10  -  weapon skills are not tracked: nothing to build
+CRATE-21  -  Certifications are a title only: nothing to build
+UI-29     -  no gold history: nothing to build
+OTHER-03  -  the same engine for everyone: the shape itself
+OTHER-04  -  quirks kept: QUIRKS.md and the readers' citations
+OTHER-05  -  one executor shape: Core/Exec.lua
+OTHER-06  -  buttons stay: the shape itself
+OTHER-10  -  who levels what from the switches: the Settings page
+OTHER-13  -  Forever Together stays its own addon
+FARM-37   -        tracking left to his own addon: nothing to build
+OTHER-14i  -  the game's crash logs in a debug report: the desktop app and debug_report.py (forever/crashlog.py)
+QUEST-03  Q3  experience per hour from the pace log: the router reads it
+QUEST-06  Q2  his log located and automated
+QUEST-07  Q3  the zone router
+QUEST-18  Q2  one panel: the samples first (One Panel canvas), then built with his log located

@@ -1,0 +1,8 @@
+<Bindings>
+	<!-- Q-SEC-19: a key clicks the named secure buttons the game adapter owns (Foundation/Game.lua) -->
+	<Binding name="CLICK ForeverSquireTodoButton:LeftButton" header="FOREVERSQUIRE" category="ADDONS"></Binding>
+	<Binding name="CLICK ForeverSquireQuickButton:LeftButton" category="ADDONS"></Binding>
+	<!-- UI-18: the next and the previous row picked (Foundation/GameCompanion.lua) -->
+	<Binding name="FOREVERSQUIRE_NEXT" category="ADDONS">ForeverSquireStep(1)</Binding>
+	<Binding name="FOREVERSQUIRE_PREVIOUS" category="ADDONS">ForeverSquireStep(-1)</Binding>
+</Bindings>

@@ -1,0 +1,357 @@
+<title>Sparkwright Journey Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a header, the journey as a strip of visits, then the selected visit: its map with the animated route beside its numbered steps. */
+:root {
+  --bg: #f3f5f8; --panel: #ffffff; --band: #e9edf3; --fg: #19212d; --muted: #5a6575; --line: #c9d1dc; --grid: #e4e8ee;
+  --map: #eef2ec; --map-edge: #cfd8c9; --sea: #dfe8ee; --land: #e9efdf; --land2: #d9dfd3; --landtxt: #6f7a68;
+  --accent: #0b7480; --accent-soft: #dff1f2; --gold: #a87a07; --gold-soft: #fff3d1; --amber: #b06d12; --amber-soft: #fbefdc;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --panel: #171e28; --band: #131a23; --fg: #e4e9f0; --muted: #98a3b2; --line: #2d3745; --grid: #253040;
+    --map: #17211b; --map-edge: #2c3a30; --sea: #101a22; --land: #1d2a21; --land2: #172019; --landtxt: #8a9a8c;
+    --accent: #3fc3cd; --accent-soft: #10343a; --gold: #f0c14b; --gold-soft: #3a2f10; --amber: #e3a54c; --amber-soft: #3a2a12; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --panel: #171e28; --band: #131a23; --fg: #e4e9f0; --muted: #98a3b2; --line: #2d3745; --grid: #253040;
+  --map: #17211b; --map-edge: #2c3a30; --sea: #101a22; --land: #1d2a21; --land2: #172019; --landtxt: #8a9a8c;
+  --accent: #3fc3cd; --accent-soft: #10343a; --gold: #f0c14b; --gold-soft: #3a2f10; --amber: #e3a54c; --amber-soft: #3a2a12; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 36px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 760px; }
+.eyebrow { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--display); font-size: 36px; line-height: 1.1; margin: 6px 0 12px; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 21px; margin: 44px 0 10px; text-wrap: balance; }
+p { margin: 0 0 10px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 0; }
+.fact { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.fact .num { font-family: var(--display); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fact .what { font-size: 12.5px; color: var(--muted); }
+.strip { display: flex; gap: 6px; overflow-x: auto; padding: 6px 2px 10px; margin-top: 18px; }
+.vbtn { flex: 1 0 auto; min-width: 96px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; cursor: pointer; color: var(--fg); font: inherit; }
+.vbtn .z { font-weight: 600; font-size: 13px; display: block; white-space: nowrap; }
+.vbtn .m { font-size: 11.5px; color: var(--muted); display: block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vbtn .a { font-size: 11px; display: block; margin-top: 3px; white-space: nowrap; color: var(--muted); }
+.vbtn .a.boat { color: var(--amber); font-weight: 600; }
+.vbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.vbtn:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.visit { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; margin-top: 8px; align-items: start; }
+@media (max-width: 860px) { .visit { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.vhead { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-bottom: 10px; }
+.vhead h3 { font-family: var(--display); font-size: 19px; margin: 0; }
+.vhead .s { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mapbox { overflow-x: auto; }
+.mapbox svg { display: block; width: 100%; min-width: 520px; height: auto; border-radius: 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.controls button, .controls select { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--fg); cursor: pointer; }
+.controls button.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); font-weight: 600; }
+.controls input[type=range] { flex: 1; min-width: 140px; accent-color: var(--accent); }
+.now { margin-top: 10px; font-size: 14px; min-height: 42px; }
+.now b { font-family: var(--display); }
+.now .sub { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.steps { max-height: 560px; overflow-y: auto; margin: 0; padding: 0; list-style: none; position: relative; }
+.steps li { display: grid; grid-template-columns: 26px 22px minmax(0, 1fr) auto; gap: 6px; align-items: start; padding: 6px 6px;
+  border-radius: 6px; font-size: 13px; cursor: pointer; }
+.steps li .n { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.steps li .t { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.steps li .w { min-width: 0; }
+.steps li .w small { display: block; color: var(--muted); font-size: 12px; }
+.steps li.on { background: var(--accent-soft); }
+.steps li.past { opacity: .55; }
+.ic { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-weight: 700; font-size: 13px; line-height: 1; box-sizing: border-box; }
+.ic.pick, .ic.turn { background: var(--gold-soft); color: var(--gold); border: 1.5px solid var(--gold); }
+.ic.obj { background: var(--accent-soft); color: var(--accent); border: 1.5px solid var(--accent); }
+.ic.learn { background: var(--panel); border: 1.5px solid var(--amber); border-radius: 3px; transform: rotate(45deg); width: 14px; height: 14px; margin: 3px; }
+.tag { font-family: var(--display); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+.tag.d { color: var(--amber); border: 1px solid var(--amber); }
+.tag.off { color: var(--muted); border: 1px solid var(--line); }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 12px; }
+.notes .card h3 { font-family: var(--display); font-size: 16px; margin: 0 0 6px; }
+.notes ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.notes li { margin-bottom: 6px; }
+.good h3 { color: var(--accent); }
+.bad h3 { color: var(--amber); }
+ol.flow { padding-left: 22px; margin: 10px 0 0; }
+ol.flow li { margin-bottom: 7px; }
+/* map */
+.m-bg { fill: var(--map); stroke: var(--map-edge); stroke-width: 2; }
+.m-sea { fill: var(--sea); }
+.m-self { fill: var(--land); shape-rendering: crispEdges; }
+.m-other { fill: var(--land2); shape-rendering: crispEdges; }
+.m-nb { fill: var(--landtxt); font-family: var(--display); font-size: 15px; font-weight: 600; letter-spacing: .05em; }
+.m-grid { stroke: var(--grid); stroke-width: 1; stroke-opacity: .6; }
+.m-lab { fill: var(--muted); font-family: var(--body); font-size: 11px; }
+.m-zone { fill: var(--muted); opacity: .3; font-family: var(--display); font-size: 40px; font-weight: 700; letter-spacing: .04em; }
+.r-all { fill: none; stroke: var(--accent); stroke-width: 2; stroke-opacity: .25; stroke-linejoin: round; stroke-linecap: round; }
+.r-done { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.mk-gold { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 2; }
+.mk-goldt { fill: var(--gold); font-family: var(--display); font-weight: 700; font-size: 15px; }
+.mk-obj { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.mk-objc { fill: var(--accent); }
+.mk-fm { fill: var(--panel); stroke: var(--muted); stroke-width: 1.5; }
+.mk-fmt { fill: var(--muted); font-family: var(--body); font-size: 11.5px; }
+.mk-new { stroke: var(--amber); stroke-width: 2; }
+.mk-off { fill: var(--muted); font-family: var(--body); font-size: 11.5px; }
+.cur { fill: var(--accent); stroke: var(--panel); stroke-width: 3; }
+.halo { fill: none; stroke: var(--accent); stroke-width: 2; opacity: .55; }
+.m-dim { opacity: .3; }
+@media (max-width: 520px) { h1 { font-size: 28px; } }
+</style>
+
+<div class="wrap">
+  <header class="col">
+    <div class="eyebrow">Compiled journey prototype · from your saved file</div>
+    <h1>Sparkwright Journey Preview</h1>
+    <p>Level 23 to 30 for Corwin Sparkwright, compiled on your PC in about 4 seconds from his real state: his 213 finished quests, his 28-quest log, the flight points he knows, and his own pace from his recorded fights (31 seconds from one kill to the next). Pick a visit, press Play, and follow every pickup, objective and turn-in in order. Nothing here is hand-picked.</p>
+  </header>
+  <div class="facts" id="facts"></div>
+
+  <div class="strip" id="strip" role="group" aria-label="The visits of the journey"></div>
+
+  <div class="visit">
+    <div class="card">
+      <div class="vhead"><h3 id="vtitle"></h3><span class="s" id="vstats"></span></div>
+      <div class="mapbox"><svg id="map" viewBox="-60 -40 1120 747" role="img" aria-label="The selected zone with its quest givers, objectives, turn-ins and the route between them"></svg></div>
+      <div class="controls">
+        <button class="primary" id="play" type="button">Play</button>
+        <button id="back" type="button">Back</button>
+        <button id="fwd" type="button">Next</button>
+        <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+        <input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Step">
+      </div>
+      <div class="now" id="now"></div>
+      <div class="legend">
+        <span><span class="ic pick">!</span> pick up</span>
+        <span><span class="ic obj">•</span> objective</span>
+        <span><span class="ic turn">?</span> turn in</span>
+        <span><span class="ic learn"></span> learn a flight path</span>
+        <span><span class="tag d">dungeon</span> carried for a run</span>
+        <span><span class="tag off">zone</span> off this map</span>
+      </div>
+    </div>
+    <div class="card">
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+
+  <h2>What this shows, honestly</h2>
+  <div class="notes">
+    <div class="card good"><h3>What works</h3><ul>
+      <li>Every zone visit is mapped start to finish: every pickup, objective and turn-in in one order, mixed freely, with nothing batched.</li>
+      <li>Flight paths are learned as the route passes them (Stonetalon Peak, Astranaar, Southshore) and used right after.</li>
+      <li>Dungeon quests are picked up when the route stands at their giver, and carried for your own runs.</li>
+      <li>Elite quests in your log (Tharil'zun, Gath'Ilzogg) are carried, never sent to you solo.</li>
+      <li>The whole thing is a list of steps: the game only has to show the next one and remember where you are.</li>
+    </ul></div>
+    <div class="card bad"><h3>What is still wrong</h3><ul>
+      <li><strong>Times are too fast.</strong> This plan averages about 20,000 XP an hour; your real level 22 took 147 minutes for 27,300 XP, about 11,000 an hour. QuestieDB has no kill counts (8 a kill objective is a guess), walking is in straight lines, and there are no deaths or town stops.</li>
+      <li><strong>Five sea crossings</strong> between 26 and 30. Those levels' quests are split over both continents, and the boat counted only 5 minutes. Your real boat times would keep it on one side longer.</li>
+      <li><strong>The last visits thin out</strong> near 29: short trips with most of the time spent running. Questing alone runs dry there, so dungeons and grinding have to be weighed in.</li>
+      <li>It starts at Lakeshire's flight master: your file says Redridge, Lake Everstill, with no coordinates.</li>
+    </ul></div>
+  </div>
+
+  <h2>How a zone change works</h2>
+  <div class="col">
+    <ol class="flow">
+      <li>A visit ends at its last step. The next visit's first step is already known, so the zone change is one leg: a walk, a flight (between two flight points you know), or the boat.</li>
+      <li>Each visit's line above says how you arrive and how long it takes, for example "flight Darkshire to Ironforge, 9 min".</li>
+      <li>In the game the leg is one step on the companion: the arrow to the flight master, the flight taken for you, then the visit's first pickup.</li>
+      <li>Town errands ride along with that leg when a need is due (a vendor, the bank, the trainer), so a zone change is also the town stop.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(function () {
+  var DATA = __DATA__;
+  var J = DATA.journey;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(tag, a, txt) { var e = document.createElementNS(SVGNS, tag); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; }
+  function mins(s) { var m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  function arriveText(v) {
+    var h = v.arrive.how, s = mins(v.arrive.secs);
+    if (h[0] === 'flight') return 'flight ' + h[1].split(',')[0] + ' to ' + h[2].split(',')[0] + ', ' + s;
+    if (h[0] === 'boat') return 'boat from ' + v.arrive.from + ', ' + s;
+    return 'walk from ' + v.arrive.from + ', ' + s;
+  }
+  var totMin = J.reduce(function (a, v) { return a + v.mins; }, 0);
+  var steps = J.reduce(function (a, v) { return a + v.steps.length; }, 0);
+  var boats = J.filter(function (v) { return v.arrive.how[0] === 'boat'; }).length;
+  var learned = [].concat.apply([], J.map(function (v) { return v.learned; }));
+  var dpk = [].concat.apply([], J.map(function (v) { return v.dungeonPicks; }));
+  var facts = [[J.length, 'zone visits, level 23 to 30'], [(totMin / 60).toFixed(1) + ' h', 'planned (too fast: see below)'],
+    [steps, 'steps: pickups, objectives, turn-ins, flight paths'], [boats, 'sea crossings'], [learned.length, 'flight paths learned on the way'],
+    [dpk.length, 'dungeon quests carried for your runs']];
+  var fb = document.getElementById('facts');
+  facts.forEach(function (f) { var d = document.createElement('div'); d.className = 'fact'; d.innerHTML = '<div class="num">' + f[0] + '</div><div class="what">' + f[1] + '</div>'; fb.appendChild(d); });
+  var strip = document.getElementById('strip');
+  J.forEach(function (v, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'vbtn'; b.style.flexGrow = String(Math.max(1, v.mins / 30));
+    var mode = v.arrive.how[0];
+    b.innerHTML = '<span class="z">' + v.n + '. ' + esc(v.zone) + '</span><span class="m">level ' + v.lvlIn + '–' + v.lvlOut + ' · ' + mins(v.mins * 60) + '</span>'
+      + '<span class="a' + (mode === 'boat' ? ' boat' : '') + '">' + (mode === 'boat' ? 'by boat' : mode === 'flight' ? 'by flight' : 'walk in') + '</span>';
+    b.addEventListener('click', function () { select(i); });
+    strip.appendChild(b);
+  });
+  var svg = document.getElementById('map'), list = document.getElementById('steps');
+  var state = {v: 0, p: 0, playing: false, pts: [], raf: null, last: 0};
+  var W = 1000, H = 667, PAD = 14;
+  function clampPt(x, y, fx, fy) {
+    if (x >= 0 && x <= 1 && y >= 0 && y <= 1) return {x: x * W, y: y * H, off: false};
+    fx = fx == null ? 0.5 : fx; fy = fy == null ? 0.5 : fy;
+    var dx = x - fx, dy = y - fy, t = 1;
+    if (dx > 0) t = Math.min(t, (1 - fx) / dx); if (dx < 0) t = Math.min(t, (0 - fx) / dx);
+    if (dy > 0) t = Math.min(t, (1 - fy) / dy); if (dy < 0) t = Math.min(t, (0 - fy) / dy);
+    return {x: Math.min(W - PAD, Math.max(PAD, (fx + dx * t) * W)), y: Math.min(H - PAD, Math.max(PAD, (fy + dy * t) * H)), off: true};
+  }
+  function verbOf(s) { return s.kind === 'pick' ? 'Pick up' : s.kind === 'turn' ? 'Turn in' : s.kind === 'obj' ? 'Do' : 'Learn'; }
+  function draw() {
+    var v = J[state.v];
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    // the game's own zone shapes (its map answers in 64-yard squares): this zone as land, its neighbours shaded
+    svg.appendChild(el('rect', {x: -60, y: -40, width: 1120, height: 747, rx: 10, 'class': 'm-sea'}));
+    (v.shapes || []).slice().sort(function (a, b) { return (a.self ? 1 : 0) - (b.self ? 1 : 0); }).forEach(function (sh) {
+      var d = sh.rects.map(function (r) {
+        return 'M' + (r[0] * W).toFixed(1) + ' ' + (r[1] * H).toFixed(1) + 'h' + (r[2] * W + 0.6).toFixed(1) + 'v' + (r[3] * H + 0.6).toFixed(1)
+          + 'h' + (-(r[2] * W + 0.6)).toFixed(1) + 'z';
+      }).join('');
+      var path = el('path', {d: d, 'class': sh.self ? 'm-self' : 'm-other'});
+      path.appendChild(el('title', {}, sh.name || ''));
+      svg.appendChild(path);
+    });
+    for (var g = 1; g < 10; g++) {
+      svg.appendChild(el('line', {x1: g * W / 10, x2: g * W / 10, y1: 0, y2: H, 'class': 'm-grid'}));
+      svg.appendChild(el('line', {y1: g * H / 10, y2: g * H / 10, x1: 0, x2: W, 'class': 'm-grid'}));
+      svg.appendChild(el('text', {x: g * W / 10 + 3, y: 13, 'class': 'm-lab'}, String(g * 10)));
+      svg.appendChild(el('text', {x: 4, y: g * H / 10 - 3, 'class': 'm-lab'}, String(g * 10)));
+    }
+    (v.shapes || []).forEach(function (sh) {
+      if (sh.self || sh.area < 0.012 || !sh.name) return;
+      var x = Math.min(1040, Math.max(-40, sh.cx * W)), y = Math.min(690, Math.max(-20, sh.cy * H));
+      svg.appendChild(el('text', {x: x, y: y, 'text-anchor': 'middle', 'class': 'm-nb'}, sh.name.toUpperCase()));
+    });
+    svg.appendChild(el('text', {x: W / 2, y: H - 14, 'text-anchor': 'middle', 'class': 'm-zone'}, v.zone.toUpperCase()));
+    v.fms.forEach(function (f) {
+      if (f.x < 0 || f.x > 1 || f.y < 0 || f.y > 1) return;
+      var isNew = v.learned.indexOf(f.node) >= 0;
+      svg.appendChild(el('rect', {x: f.x * W - 7, y: f.y * H - 7, width: 14, height: 14, transform: 'rotate(45 ' + f.x * W + ' ' + f.y * H + ')',
+        'class': 'mk-fm' + (isNew ? ' mk-new' : '')}));
+      svg.appendChild(el('text', {x: f.x * W + 12, y: f.y * H - 10, 'class': 'mk-fmt'}, 'flight point: ' + (f.node || f.name).split(',')[0] + (isNew ? ' (learned on this visit)' : '')));
+    });
+    var pts = [], lastIn = null;
+    v.steps.forEach(function (s) {
+      var c = clampPt(s.x, s.y, lastIn ? lastIn.x : null, lastIn ? lastIn.y : null);
+      pts.push(c);
+      if (!c.off) lastIn = s;
+    });
+    state.pts = pts;
+    svg.appendChild(el('path', {d: pts.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' '), 'class': 'r-all'}));
+    state.done = el('path', {d: '', 'class': 'r-done'});
+    svg.appendChild(state.done);
+    state.marks = [];
+    v.steps.forEach(function (s, i) {
+      var p = pts[i], g2 = el('g', {});
+      var tt = el('title', {}, (i + 1) + '. ' + verbOf(s) + ' ' + s.title);
+      g2.appendChild(tt);
+      if (s.kind === 'obj') {
+        g2.appendChild(el('circle', {cx: p.x, cy: p.y, r: 10, 'class': 'mk-obj'}));
+        g2.appendChild(el('circle', {cx: p.x, cy: p.y, r: 3.5, 'class': 'mk-objc'}));
+      } else if (s.kind === 'learn') {
+        g2.appendChild(el('rect', {x: p.x - 8, y: p.y - 8, width: 16, height: 16, transform: 'rotate(45 ' + p.x + ' ' + p.y + ')', 'class': 'mk-fm mk-new'}));
+      } else {
+        g2.appendChild(el('circle', {cx: p.x, cy: p.y, r: 11, 'class': 'mk-gold'}));
+        g2.appendChild(el('text', {x: p.x, y: p.y + 5, 'text-anchor': 'middle', 'class': 'mk-goldt'}, s.kind === 'pick' ? '!' : '?'));
+      }
+      if (p.off) g2.appendChild(el('text', {x: p.x + (p.x > W / 2 ? -14 : 14), y: p.y + (p.y > H / 2 ? -16 : 26), 'text-anchor': p.x > W / 2 ? 'end' : 'start', 'class': 'mk-off'}, 'to ' + s.map));
+      svg.appendChild(g2);
+      state.marks.push(g2);
+    });
+    state.halo = el('circle', {r: 18, 'class': 'halo'});
+    state.cur = el('circle', {r: 7, 'class': 'cur'});
+    svg.appendChild(state.halo); svg.appendChild(state.cur);
+    list.innerHTML = '';
+    v.steps.forEach(function (s, i) {
+      var li = document.createElement('li');
+      var ic = s.kind === 'pick' ? '<span class="ic pick">!</span>' : s.kind === 'turn' ? '<span class="ic turn">?</span>' : s.kind === 'obj' ? '<span class="ic obj">•</span>' : '<span class="ic learn"></span>';
+      var sub = s.kind === 'obj' ? (s.what || '') : (s.who || '');
+      li.innerHTML = '<span class="n">' + (i + 1) + '</span>' + ic + '<span class="w">' + verbOf(s) + ' ' + esc(s.title)
+        + (s.dungeon ? '<span class="tag d">' + esc(s.dungeon) + '</span>' : '') + (s.off ? '<span class="tag off">' + esc(s.map) + '</span>' : '')
+        + '<small>' + esc(sub) + (s.gain ? ' · +' + fmt(s.gain) + ' XP' : '') + ' · level ' + s.lvl + '</small></span><span class="t">' + mins(s.t) + '</span>';
+      li.addEventListener('click', function () { stop(); state.p = i; update(); });
+      list.appendChild(li);
+    });
+    document.getElementById('vtitle').textContent = v.n + '. ' + v.zone;
+    document.getElementById('vstats').textContent = 'level ' + v.lvlIn + ' to ' + v.lvlOut + ' · ' + v.quests + ' quests · ' + mins(v.mins * 60)
+      + ' · ' + fmt(v.xpHour) + ' XP an hour · running ' + Math.round(v.runShare * 100) + '% · arrive: ' + arriveText(v);
+    document.getElementById('scrub').max = String(Math.max(0, v.steps.length - 1));
+  }
+  function update() {
+    var v = J[state.v], n = v.steps.length, pts = state.pts;
+    var p = Math.max(0, Math.min(n - 1, state.p));
+    var i = Math.floor(p), f = p - i;
+    var a = pts[i], b = pts[Math.min(n - 1, i + 1)];
+    var x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
+    var d = '';
+    for (var k = 0; k <= i; k++) d += (k ? 'L' : 'M') + pts[k].x.toFixed(1) + ' ' + pts[k].y.toFixed(1) + ' ';
+    if (f > 0) d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1);
+    state.done.setAttribute('d', d);
+    state.cur.setAttribute('cx', x); state.cur.setAttribute('cy', y);
+    state.halo.setAttribute('cx', a.x); state.halo.setAttribute('cy', a.y);
+    state.marks.forEach(function (m, k) { m.setAttribute('class', k > i ? 'm-dim' : ''); });
+    var lis = list.children;
+    for (var k2 = 0; k2 < lis.length; k2++) lis[k2].className = k2 === i ? 'on' : (k2 < i ? 'past' : '');
+    var on = lis[i];
+    if (on) {
+      var top = on.offsetTop, bottom = top + on.offsetHeight;
+      if (top < list.scrollTop || bottom > list.scrollTop + list.clientHeight) list.scrollTop = Math.max(0, top - 80);
+    }
+    var s = v.steps[i];
+    document.getElementById('now').innerHTML = '<b>Step ' + (i + 1) + ' of ' + n + ':</b> ' + verbOf(s) + ' ' + esc(s.title)
+      + (s.kind === 'obj' && s.what ? ' (' + esc(s.what) + ')' : (s.who ? ' · ' + esc(s.who) : '')) + (s.off ? ' · in ' + esc(s.map) : '')
+      + '<br><span class="sub">' + mins(s.t) + ' into the visit · level ' + s.lvl + (s.gain ? ' · +' + fmt(s.gain) + ' XP' : '') + '</span>';
+    document.getElementById('scrub').value = String(p);
+  }
+  function stop() { state.playing = false; document.getElementById('play').textContent = 'Play'; if (state.raf) cancelAnimationFrame(state.raf); state.raf = null; }
+  function tick(ts) {
+    if (!state.playing) return;
+    var dt = state.last ? (ts - state.last) / 1000 : 0; state.last = ts;
+    state.p += dt * 0.9 * (Number(document.getElementById('speed').value) || 1);
+    var n = J[state.v].steps.length;
+    if (state.p >= n - 1) { state.p = n - 1; update(); stop(); return; }
+    update();
+    state.raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (state.playing) { stop(); return; }
+    if (state.p >= J[state.v].steps.length - 1) state.p = 0;
+    state.playing = true; state.last = 0; document.getElementById('play').textContent = 'Pause';
+    state.raf = requestAnimationFrame(tick);
+  }
+  function select(i) {
+    stop(); state.v = i; state.p = 0;
+    var bs = strip.children; for (var k = 0; k < bs.length; k++) bs[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    draw(); update();
+  }
+  document.getElementById('play').addEventListener('click', play);
+  document.getElementById('back').addEventListener('click', function () { stop(); state.p = Math.max(0, Math.ceil(state.p) - 1); update(); });
+  document.getElementById('fwd').addEventListener('click', function () { stop(); state.p = Math.min(J[state.v].steps.length - 1, Math.floor(state.p) + 1); update(); });
+  document.getElementById('scrub').addEventListener('input', function (e) { stop(); state.p = Number(e.target.value); update(); });
+  select(0);
+})();
+</script>

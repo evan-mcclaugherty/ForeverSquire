@@ -1,0 +1,183 @@
+## Interface: 16001
+## Title: ForeverSquire
+## Notes: Small modules, each the only owner of its job. Needs with an urgency; one mode in control.
+## Author: Evan McClaugherty
+## Version: 0.7.705
+## SavedVariables: ForeverSquireDB
+Foundation\Core.lua
+Foundation\Bus.lua
+Foundation\Scheduler.lua
+Foundation\Needs.lua
+Foundation\Saved.lua
+Foundation\Game.lua
+Foundation\GamePlayer.lua
+Foundation\GameQuests.lua
+Foundation\GameBags.lua
+Foundation\GameShop.lua
+Foundation\GameHouse.lua
+Foundation\GameMail.lua
+# adapters: step 10 Gear and Training
+Foundation\GameGear.lua
+# adapters: step 11 Crafting
+Foundation\GameCraft.lua
+Foundation\GameCraft2.lua
+# adapters: Tailoring (a bag put on, the reagent slot)
+Foundation\GameTailoring.lua
+# adapters: step 12 Farming
+Foundation\GameFarm.lua
+# adapters: step 13 Party
+Foundation\GameParty.lua
+# adapters: wayfinding (the compass, beacon, head marks, minimap trail, map route)
+Foundation\GameWay.lua
+# adapters: travel and trips (the flight map, the flight taken, the hearthstone, Shortest Path's legs and walks)
+Foundation\GameTravel.lua
+# adapters: errands (a long trip's zone name)
+Foundation\GameErrands.lua
+# adapters: the item tooltip and alt-click on an item
+Foundation\GameTip.lua
+# adapters: the big window
+Foundation\GameBigWindow.lua
+# adapters: the World plug (places met live, his calendar day)
+Foundation\GameWorld.lua
+# adapters: supplies (an item's use spell, the player's buffs)
+Foundation\GameSupplies.lua
+# adapters: leveling (the game's tracked quest, the flight map's prices)
+Foundation\GameLeveling.lua
+# adapters: settings (the setup check: the game settings and the other addons' own, OTHER-16)
+Foundation\GameSetup.lua
+# adapters: the companion (its next and previous row keys, a class's colour)
+Foundation\GameCompanion.lua
+Foundation\Recorder.lua
+Foundation\Debug.lua
+Foundation\Link.lua
+Foundation\Boot.lua
+Data\FromApp.lua
+Data\Import.lua
+Data\RecipeData.lua
+Data\QuestieData.lua
+Data\QuestFixes.lua
+Data\ClassRewards.lua
+Data\DungeonData.lua
+Data\GatherData.lua
+Data\TrainingData.lua
+Data\TaxiData.lua
+Data\GearWeights.lua
+Data\ItemList.lua
+Data\FarmData.lua
+Data\GuideData.lua
+Data\PriceData.lua
+Data\Journey.lua
+Data\Plans.lua
+Plugs\RecipeData.lua
+Plugs\QuestieData.lua
+Plugs\DungeonData.lua
+Plugs\GatherData.lua
+Plugs\TrainingData.lua
+Plugs\TaxiData.lua
+Plugs\GearWeights.lua
+Plugs\ItemList.lua
+Plugs\FarmData.lua
+Plugs\GuideData.lua
+Plugs\PriceData.lua
+Director\Director.lua
+# errands: a town's needs as numbered stops
+Director\Errands.lua
+Director\Find.lua
+Services\Travel.lua
+Services\Trips.lua
+# travel: farm circuits (FARM-33, ROUTE-09)
+Services\Circuits.lua
+Services\Characters.lua
+Services\Quests.lua
+Services\WayIn.lua
+Services\Walks.lua
+Services\Pace.lua
+Services\Combat.lua
+Services\Vendor.lua
+Services\Bags.lua
+Services\Bank.lua
+Services\BagSort.lua
+Services\Supplies.lua
+Services\Looting.lua
+Services\Camping.lua
+Services\Gold.lua
+Services\Auction.lua
+Services\Mail.lua
+Services\HouseChecks.lua
+Services\HousePrices.lua
+Services\Selling.lua
+Services\Relisting.lua
+Services\Bought.lua
+Services\Buying.lua
+Services\Flips.lua
+Services\Favor.lua
+# supplies: experience food (FIGHT-05a..g, FIELD-11..13)
+Services\XpFood.lua
+# supplies: weapon stones, armor kits, a tank's shield spike (OTHER-08, 08a, 08b, 08d, 08e, UI-43)
+Services\StonesKits.lua
+Modes\Leveling.lua
+Classes\Kit.lua
+Classes\Rogue.lua
+Classes\Mage.lua
+Classes\Shaman.lua
+Classes\Hunter.lua
+Classes\Warrior.lua
+Classes\SpellMacros.lua
+Classes\Reactive.lua
+# step 10 Gear and Training
+Services\Gear.lua
+Services\Training.lua
+# step 11 Crafting
+Services\Professions.lua
+Services\CraftRoutes.lua
+Services\JobBoard.lua
+Modes\Crafting.lua
+Services\CraftSell.lua
+Data\NoDisenchant.lua
+Services\Enchanting.lua
+Services\Library.lua
+Services\Potions.lua
+Services\FirstAid.lua
+Services\Cooking.lua
+Services\Fishing.lua
+# Tailoring: bags for every character
+Services\Tailoring.lua
+# step 12 Farming
+Services\Gathering.lua
+Services\Drops.lua
+Modes\Farming.lua
+Services\RunPlan.lua
+# step 13 Party
+Services\PartyLink.lua
+Services\Dungeons.lua
+Services\Calendar.lua
+Modes\Party.lua
+UI\Companion.lua
+# UI: the companion's "Your characters" window (UI-53)
+UI\Characters.lua
+UI\FindPanel.lua
+UI\SettingsPanel.lua
+UI\Wayfinding.lua
+UI\Beacon.lua
+UI\Plates.lua
+UI\MiniTrail.lua
+UI\MapRoute.lua
+UI\PartyPins.lua
+UI\PartyFrames.lua
+UI\CooldownNumbers.lua
+# UI: travel (the flight map's glow, ROUTE-23)
+UI\Flight.lua
+UI\Tooltip.lua
+UI\LootPanel.lua
+UI\DeadPanel.lua
+UI\SalePanel.lua
+# UI: steps 10-13
+UI\HUD.lua
+UI\MoneyBoard.lua
+UI\RunPlanner.lua
+# UI: the class modules (the rogue's poison chooser)
+UI\PoisonChooser.lua
+# UI: Level a friend (the follower's one big button, QUEST-40e)
+UI\FriendButton.lua
+# UI: the big window
+UI\BigWindow.lua

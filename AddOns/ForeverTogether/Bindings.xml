@@ -1,0 +1,5 @@
+<Bindings>
+  <Binding name="FOREVERTOGETHER_TOGGLE" header="FOREVERTOGETHER" category="ADDONS">
+    if ForeverTogether and ForeverTogether.toggle then ForeverTogether.toggle() end
+  </Binding>
+</Bindings>

@@ -1,0 +1,3 @@
+-- Import: the old addon's data. A placeholder: import_old.py writes the real one into the game's copy
+-- of this folder (it sets NS.ImportData), and the installer never replaces that one (step D).
+local _, NS = ...

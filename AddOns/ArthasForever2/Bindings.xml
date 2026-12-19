@@ -1,0 +1,6 @@
+<Bindings>
+  <Binding name="CLICK ArthasForever2Button:LeftButton" header="ARTHASFOREVER2" category="ADDONS"></Binding>
+  <Binding name="ARTHASFOREVER2_NEXT" category="ADDONS">ArthasForever2Step(1)</Binding>
+  <Binding name="ARTHASFOREVER2_PREVIOUS" category="ADDONS">ArthasForever2Step(-1)</Binding>
+  <Binding name="ARTHASFOREVER2_HUD" category="ADDONS">ArthasForever2Hud()</Binding>
+</Bindings>

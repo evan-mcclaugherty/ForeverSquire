@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build output (PyInstaller) and the bundled third-party sources, at the root only
+/build/
+/dist/
+/sources/
+/data/
+
+# Secrets and per-machine files: never committed
+/publish.json
+*.key
+*.code-workspace
+.vscode/

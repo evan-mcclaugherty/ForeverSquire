@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Forever Together
+## Notes: Find each other in a party: a short arrow at your feet pointing to them, coloured by how far apart you are, and their portraits on the minimap and the world map. /together, options under AddOns.
+## Author: Evan McClaugherty
+## Version: 0.3.4
+## SavedVariables: ForeverTogetherDB
+## OptionalDeps: TomTom, GatherMate2
+Together.lua
